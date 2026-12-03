@@ -1,0 +1,12 @@
+.venv/
+work/
+data/
+build/
+dist/
+*.spec
+*.exe
+__pycache__/
+*.pyc
+.gradle/
+visuals/run/
+visuals/build/

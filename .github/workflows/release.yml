@@ -1,0 +1,38 @@
+name: Windows release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12.1'
+      - name: Build visual mod
+        run: |
+          gradle -p visuals build --console=plain
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item visuals/build/libs/lumen-visuals-0.1.0.jar assets/ -Force
+      - name: Build launcher
+        run: |
+          python -m pip install -r requirements.txt pyinstaller==6.22.3
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -c "import os; from src.common import VERSION; assert os.environ['GITHUB_REF_NAME'] == 'v'+VERSION"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/build.py --repository "$env:GITHUB_REPOSITORY"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$env:GITHUB_REF_NAME" dist/LumenLauncher.exe assets/lumen-visuals-0.1.0.jar --verify-tag --title "Lumen Launcher $env:GITHUB_REF_NAME" --generate-notes
+

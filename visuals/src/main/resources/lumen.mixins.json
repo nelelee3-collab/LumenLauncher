@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "studio.lumen.visuals",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["SkyMixin","TickMixin","DamageMixin"],
+  "injectors": {"defaultRequire": 1}
+}
+

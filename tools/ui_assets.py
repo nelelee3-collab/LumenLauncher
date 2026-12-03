@@ -16,7 +16,8 @@ with tarfile.open(fileobj=io.BytesIO(web.urlopen(url).read()),mode="r:gz") as ta
     paths={}
     for name in icons:
         try:
-            svg=tar.extractfile("package/icons/"+name+".svg").read().decode()
+            source = "layers" if name == "layers-3" else name
+            svg=tar.extractfile("package/icons/"+source+".svg").read().decode()
         except KeyError:
             continue
         paths[name]=svg[svg.index(">",svg.index("<svg"))+1:svg.index("</svg>")].strip()

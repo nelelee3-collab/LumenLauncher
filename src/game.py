@@ -14,7 +14,7 @@ import minecraft_launcher_lib as mc
 from PIL import Image
 
 from . import account, catalog
-from .common import BUNDLE, DATA, VERSIONS, atomic, change, checksum, download, fetch, game_dir, profile, read, save, state, title
+from .common import BUNDLE, DATA, VERSION, VERSIONS, atomic, change, checksum, download, fetch, game_dir, profile, read, save, state, title
 
 CORE = DATA/"minecraft"
 NO_WINDOW = getattr(subprocess,"CREATE_NO_WINDOW",0)
@@ -105,7 +105,7 @@ def launch(pid,status,server=""):
     root=game_dir(p)
     root.mkdir(parents=True,exist_ok=True)
     options={"username":session["selectedProfile"]["name"],"uuid":session["selectedProfile"]["id"],"token":session["accessToken"],
-             "gameDirectory":str(root),"launcherName":"Lumen","launcherVersion":"0.1.0",
+             "gameDirectory":str(root),"launcherName":"Lumen","launcherVersion":VERSION,
              "jvmArguments":[f"-Xmx{state()['memory']}G",f"-javaagent:{agent()}=ely.by"]}
     if server:
         options["quickPlayMultiplayer"]=endpoint(server)

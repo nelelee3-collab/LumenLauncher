@@ -90,7 +90,8 @@ def versions(pid, key, kind):
         if p["loader"] == "vanilla":
             return []
         params["loaders"] = json.dumps([p["loader"]])
-    return fetch(f"{API}/project/{project_key(key)}/version", params=params).json()
+    result = fetch(f"{API}/project/{project_key(key)}/version", params=params).json()
+    return sorted(result, key=lambda version: version["version_type"] != "release")
 
 
 def install(pid, key, version_id, status):
@@ -110,8 +111,6 @@ def install(pid, key, version_id, status):
             return
         seen.add(project_id)
         compatible = versions(pid,project_id,kind)
-        if not exact:
-            compatible.sort(key=lambda v: v["version_type"] != "release")
         v = next((v for v in compatible if not exact or v["id"]==exact),None)
         if not v:
             raise ValueError("Нет совместимой версии для "+info["title"]+" и этой сборки.")

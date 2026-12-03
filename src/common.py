@@ -11,13 +11,13 @@ from threading import RLock
 
 import requests
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 ROOT = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[1]
 BUNDLE = Path(getattr(sys, "_MEIPASS", ROOT))
 DATA = Path(os.environ.get("LUMEN_DATA", ROOT / "data")).resolve()
 DATA.mkdir(parents=True, exist_ok=True)
 LOCK = RLock()
-HEADERS = {"User-Agent": "LumenLauncher/0.1 (Windows desktop; Minecraft launcher)"}
+HEADERS = {"User-Agent": f"LumenLauncher/{VERSION} (+https://github.com/nelelee3-collab/LumenLauncher)"}
 VERSIONS = ("1.21.1", "1.20.1", "1.21.4")
 PROJECT_ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
 STARTER = {"id":"first-light","name":"Первый свет","version":"1.21.1","loader":"fabric","files":{},"visuals":False}

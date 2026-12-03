@@ -11,7 +11,7 @@ from threading import RLock
 
 import requests
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 ROOT = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[1]
 BUNDLE = Path(getattr(sys, "_MEIPASS", ROOT))
 DATA = Path(os.environ.get("LUMEN_DATA", ROOT / "data")).resolve()

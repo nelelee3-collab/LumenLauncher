@@ -1,4 +1,6 @@
-package studio.lumen.visuals;
+package studio.lumen.visuals.mixin;
+
+import studio.lumen.visuals.Effects;
 
 import net.minecraft.client.MinecraftClient;
 import org.spongepowered.asm.mixin.Mixin;

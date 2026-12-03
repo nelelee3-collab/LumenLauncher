@@ -22,7 +22,7 @@ def main():
         parser.error("Expected GitHub owner/repository")
     os.chdir(ROOT)
     save(ROOT/"assets/channel.json",{"repository":args.repository})
-    if not (ROOT/"assets/lumen-visuals-0.1.0.jar").is_file():
+    if not (ROOT/"assets/lumen-visuals-0.1.1.jar").is_file():
         parser.error("Build visuals first and copy the remapped JAR into assets.")
     art=ROOT/"work"/"package"
     art.mkdir(parents=True,exist_ok=True)

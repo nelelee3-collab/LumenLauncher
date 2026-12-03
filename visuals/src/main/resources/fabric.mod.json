@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "lumen_visuals",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "name": "Lumen Visuals",
   "description": "Северный свет. Палитры неба, искры победы и косметический след.",
   "environment": "client",

@@ -10,7 +10,7 @@
 
 ## Этапы разработки
 
-| Этап | Результат в версии 0.1.1 |
+| Этап | Результат в версии 0.1.2 |
 | --- | --- |
 | 1. Основа | Настольное окно, отдельные папки сборок, выбор памяти, установка игры и запуск с Ely.by |
 | 2. Каталог | Моды, шейдеры и ресурспаки Modrinth, галереи, версии, зависимости, перевод описаний через MyMemory и возврат к оригиналу |
@@ -40,12 +40,12 @@
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt pyinstaller==6.22.3
 gradle -p visuals build
-Copy-Item visuals/build/libs/lumen-visuals-0.1.0.jar assets/ -Force
+Copy-Item visuals/build/libs/lumen-visuals-0.1.1.jar assets/ -Force
 .\.venv\Scripts\python.exe tools/build.py --repository nelelee3-collab/LumenLauncher
 .\dist\LumenLauncher.exe
 ```
 
-Запуск из исходников — `.\.venv\Scripts\python.exe launcher.py`. Для нового выпуска обновите `VERSION` в `src/common.py` и отправьте соответствующий тег вида `v0.1.1`. GitHub Actions соберёт EXE и JAR и опубликует оба файла. Канал обновлений привязывается к репозиторию во время сборки. При включённом автообновлении лаунчер проверяет последний стабильный выпуск при старте, сверяет SHA-256 файла с GitHub и применяет загруженную версию при закрытии. Предыдущий EXE сохраняется рядом с расширением `.previous`.
+Запуск из исходников — `.\.venv\Scripts\python.exe launcher.py`. Для нового выпуска обновите `VERSION` в `src/common.py` и отправьте соответствующий тег вида `v0.1.3`. GitHub Actions соберёт EXE и JAR и опубликует оба файла. Канал обновлений привязывается к репозиторию во время сборки. При включённом автообновлении лаунчер проверяет последний стабильный выпуск при старте, сверяет SHA-256 файла с GitHub и применяет загруженную версию при закрытии. Предыдущий EXE сохраняется рядом с расширением `.previous`.
 
 [Протокол Ely.by](https://docs.ely.by/en/minecraft-auth.html) · [Скины Ely.by](https://docs.ely.by/en/skins-system.html) · [API Modrinth](https://docs.modrinth.com/api/) · [Fabric](https://fabricmc.net/) · [minecraft-launcher-lib](https://minecraft-launcher-lib.readthedocs.io/)
 

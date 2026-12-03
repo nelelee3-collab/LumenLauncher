@@ -17,7 +17,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
 import java.util.Map;
 
-final class Effects {
+public final class Effects {
     static final String[] NAMES = {"Естественная", "Шалфей", "Закат", "Аметист"};
     private static final Vec3d[] COLORS = {Vec3d.ZERO, new Vec3d(.45,.81,.65), new Vec3d(.97,.56,.37), new Vec3d(.65,.48,.9)};
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("lumen-visuals.json");
@@ -52,13 +52,13 @@ final class Effects {
         }
     }
 
-    static Vec3d sky(Vec3d original) {
+    public static Vec3d sky(Vec3d original) {
         if (settings.palette == 0) return original;
         double brightness = Math.max(original.x, Math.max(original.y, original.z));
         return original.lerp(COLORS[settings.palette].multiply(brightness), .68);
     }
 
-    static void damage(ClientWorld sourceWorld, int id, boolean byPlayer) {
+    public static void damage(ClientWorld sourceWorld, int id, boolean byPlayer) {
         sync(sourceWorld);
         if (byPlayer) hits.put(id, clock + 80);
         else hits.remove(id);
@@ -72,7 +72,7 @@ final class Effects {
         }
     }
 
-    static void tick(MinecraftClient client) {
+    public static void tick(MinecraftClient client) {
         sync(client.world);
         if (world == null || client.player == null) return;
         ++clock;

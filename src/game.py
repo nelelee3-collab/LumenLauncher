@@ -50,15 +50,17 @@ def ensure_idle(pid):
 def visuals(p, enabled):
     if enabled and (p["version"],p["loader"])!=("1.21.1","fabric"):
         raise ValueError("Визуалы работают в Minecraft 1.21.1 с Fabric.")
-    dest=game_dir(p)/"mods"/"lumen-visuals-0.1.0.jar"
+    dest=game_dir(p)/"mods"/"lumen-visuals.jar"
     if enabled:
-        source=BUNDLE/"assets"/dest.name
+        source=BUNDLE/"assets"/"lumen-visuals-0.1.1.jar"
         if not source.exists():
             raise ValueError("Мод визуалов отсутствует в поставке.")
         if not dest.exists() or checksum(dest,"sha256")!=checksum(source,"sha256"):
             atomic(dest,source.read_bytes())
     else:
         dest.unlink(missing_ok=True)
+    if p.get("visuals"):
+        (dest.parent/"lumen-visuals-0.1.0.jar").unlink(missing_ok=True)
     change(lambda s:profile(s,p["id"]).update(visuals=bool(enabled)))
 
 

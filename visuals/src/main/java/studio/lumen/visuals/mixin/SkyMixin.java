@@ -1,4 +1,6 @@
-package studio.lumen.visuals;
+package studio.lumen.visuals.mixin;
+
+import studio.lumen.visuals.Effects;
 
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.util.math.Vec3d;
